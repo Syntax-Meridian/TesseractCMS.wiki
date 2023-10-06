@@ -464,3 +464,10 @@ let clone = Object.assign({}, obj);
 ```typescript
 let clone = { ...obj };
 ```
+
+# References
+
+Other good references for style can be found below.
+
+- https://github.com/airbnb/javascript
+- https://basarat.gitbook.io/typescript/styleguide
