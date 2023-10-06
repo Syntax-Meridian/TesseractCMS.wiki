@@ -4,6 +4,6 @@ Welcome to the TesseractCMS wiki!
 
 [[Coding Standards]]
 
-[[Commit Standards]]
+[[Git Standards]]
 
 [GitHub Actions Documentation]()
