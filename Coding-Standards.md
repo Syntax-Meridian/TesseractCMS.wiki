@@ -6,6 +6,7 @@
 
 # Additional Guidelines
 1. **Always Use `let` and `const`**
+
    Avoid `var` since `let` and `const` are block-scoped and more predictable.
 
    Bad: `var x = 10;`
@@ -21,7 +22,8 @@
    Good: `let x = "Hello"; let y: DatabaseConfig = getConfiguration();`
 
 3. **Interfaces for Object Shapes**
-   - Use interfaces to define shapes of objects for type annotations.
+
+   Use interfaces to define shapes of objects for type annotations.
 
    Bad: `let x: { name: string; age: number; } = ...`
 
@@ -33,6 +35,7 @@ let x: Person = ...
 ```
 
 4. **Use Arrow Functions for Callbacks**
+ 
    Defining functions with the `function` keyword alters the meaning of `this` in scope. Arrow functions maintain the parent's `this` binding.
 
    Bad: 
@@ -56,6 +59,7 @@ class Foo {
 }
 
 5. **Avoid Using `any` Type**
+
   Use specific types or generics. Define interfaces if necessary.
 
   Bad: `let data: any;`
@@ -71,6 +75,7 @@ class Foo {
    Good: `type InputType = string | number; function display(input: InputType) {}`
 
 7. **Use Modules**
+
    Organize and scope your code using modules. Modules should contain classes and components that work together to deliver a specific functionality.
 
    Example:
@@ -86,6 +91,7 @@ export class FooSound {}
 ```
 
 8. **Avoid Implicit `any`**
+
    Always specify function argument types.
    
    Bad: `function greet(person) {}`
@@ -101,6 +107,7 @@ export class FooSound {}
    Good: `interface Config { readonly option: string; }`
 
 10. **Avoid `null` and Use `undefined`**
+
    Makes your intent clearer and works better with optional chaining. Undefined has better defined behavior under most circumstances and will avoid [footguns related to type coercing and equivalencies.](https://hamednourhani.gitbooks.io/typescript-book/content/docs/tips/null.html)
 
    Bad: `let name: string | null = null;`
@@ -136,6 +143,7 @@ for (const color of Object.values(Color)) {
 ```
 
 12. **Prefer `as Type` Over `<Type>` for Casting**
+
    This syntax is simply clearer.
    
    Bad: `<string>value;`
@@ -151,6 +159,7 @@ for (const color of Object.values(Color)) {
    Good: `function greet(): string { return "Hello"; }`
 
 14. **Use Optional Chaining**
+
    Safely access properties without explicit undefined checks.
 
    Bad: `if (obj && obj.prop) { ... }`
@@ -158,13 +167,15 @@ for (const color of Object.values(Color)) {
    Good: `obj?.prop;`
 
 15. **Use Nullish Coalescing**
+
    Fall back to default values for `undefined` and `null` via nullish coalescing. `||` incorrectly treats falsey values like `0` as `null` and will erroneously assign the fallback.
 
-   Bad: `const result = value || "default";`
+   Bad: `const result = value || "default"; // if value = 0, result will be "default"`
 
-   Good: `const result = value ?? "default";`
+   Good: `const result = value ?? "default"; // if value = 0, result will be 0`
 
 16. **Avoid Magic Numbers**
+
    Use named constants instead of repeated number literals.
 
    Bad: `if (status === 200) { ... }`
@@ -172,6 +183,7 @@ for (const color of Object.values(Color)) {
    Good: `const OK_STATUS = 200; if (status === OK_STATUS) { ... }`
 
 17. **Use Descriptive Variable and Function Names**
+
    Meaningful names improve code readability.
 
    Bad: `function fn(n: number): number {}`
@@ -179,6 +191,7 @@ for (const color of Object.values(Color)) {
    Good: `function square(number: number): number {}`
 
 18. **Private Member Prefix**
+
    Prefix private class members with an underscore.
 
    Bad: `private name: string;`
@@ -186,6 +199,7 @@ for (const color of Object.values(Color)) {
    Good: `private _name: string;`
 
 19. **Do not use global state<sup>†</sup>.**
+
    Functions should not modify global variables or states.
 
    Bad: 
@@ -232,6 +246,7 @@ function process(input: Input): number {
 ```
 
 21. **Explicit Public Modifier**
+
    Clearly indicate public class members using the `public` keyword.
 
    Bad: `name: string;`
@@ -239,6 +254,7 @@ function process(input: Input): number {
    Good: `public name: string;`
 
 22. **Use Template Strings**
+
    More readable when combining variables with strings.
 
    Bad: `'Hello, ' + name + '!';`
@@ -246,6 +262,7 @@ function process(input: Input): number {
    Good: ``Hello, ${name}!``;`
 
 23. **Async/Await Over Promises**
+
    Async/await is almost always more readable than using Promise chains like `.then()`.
 
    Bad: 
@@ -267,6 +284,7 @@ async function fetchData(): Promise<Data> {
 ```
 
 24. **Overload Functions Sparingly**
+
    Avoid overloading unless necessary for public APIs. As a general rule, a function should do one thing only; if you need to accept multiple input types, use type unions.
 
    Bad: `function display(value: string); function display(value: number)`
@@ -274,11 +292,15 @@ async function fetchData(): Promise<Data> {
    Good: `function display(value: string | number)`
 
 25. **Use Tuples for Fixed Length Arrays**
+
    Tuple types ensure that the semantic meaning carries along with the data being held.
+
    Bad: `let x: [string, number] = ["John", 500];`
+
    Good: `type PlayerScore = [string, number]; let x: PlayerScore = ["John", 500];`
 
 26. **Document with JSDoc**
+
    Provide context and type information with JSDoc comments.
 
    Example: 
@@ -295,6 +317,7 @@ function callApi(message: string): ChatResponse {
 ```
 
 27. **Use Default Function Parameters**
+
    Provide parameter defaults directly in the function signature rather than assigned in the function body.
 
    Bad: `function greet(message) { message = message || "Hello"; }`
@@ -302,6 +325,7 @@ function callApi(message: string): ChatResponse {
    Good: `function greet(message = "Hello") {}`
 
 28. **Prefer Spread Operator for Object and Array Cloning**
+
    Much more readable way to create a copy of an object or array. (Beware that this is a shallow copy. Use a utility library for deep copying instead.)
 
    Bad: `let clone = Object.assign({}, obj);`
