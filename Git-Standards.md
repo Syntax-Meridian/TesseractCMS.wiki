@@ -8,7 +8,7 @@ Create a new branch for every new feature or task. Name it descriptively and inc
 
 Tip: Jira offers a way to create branches from stories and defects automatically if you click through to the details of a story card.
 
-![image](https://github.com/Syntax-Meridian/TesseractCMS/assets/15385174/d6294156-aaab-45be-a9cc-032998cf575a)
+![image](https://github.com/Syntax-Meridian/TesseractCMS/assets/15385174/cff6dbbb-85ba-45aa-85ff-14077caa39d0)
 
 
 ## Commit Atomicity
@@ -42,11 +42,8 @@ If using an issue tracker, reference issue numbers in your commits.
 ## Avoid Long-lived Branches
 Branches should be short-lived to avoid complicated merges. Regularly rebase or merge from the main branch.
 
-## Sign Your Commits
-Use GPG to sign your commits, ensuring the authenticity and integrity of your work.
-
-## Squash and Rebase Strategy for Feature Branches
-Instead of merging, rebase your feature branch onto the main branch and squash commits when merging to keep a clean linear history.
+## Sign Your Commits (Recommended)
+Use GPG to sign your commits, ensuring the authenticity and integrity of your work. Not strictly necessary but good practice and helpful when engaging on any high security projects.
 
 ## Review Before Merging
 Always conduct code reviews before merging branches. Create a pull request (PR) for any changes you want to make to the `main` branch.
