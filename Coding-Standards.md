@@ -47,7 +47,6 @@ let x: { name: string; age: number; } = ...
 
 ```typescript
 interface Person { name: string; age: number; }
-```
 let x: Person = ...
 ```
 
