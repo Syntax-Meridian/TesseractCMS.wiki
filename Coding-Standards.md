@@ -47,6 +47,7 @@ class Foo {
     arr.map(function(item) { return item + this.bar; }); // this belongs to function and will return undefined
   }
 }
+```
 
    Good:
 
@@ -57,6 +58,7 @@ class Foo {
     arr.map(item => item + this.bar); // this belongs to Foo and returns 10
   }
 }
+```
 
 5. **Avoid Using `any` Type**
 
