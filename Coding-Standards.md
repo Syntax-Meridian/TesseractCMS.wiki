@@ -109,7 +109,9 @@ type InputType = string | number; function display(input: InputType) {}
 
    Organize and scope your code using modules. Modules should contain classes and components that work together to deliver a specific functionality.
 
-   Example:
+   **Example:**
+
+Given some module `foo`, make folder `src/foo` with contents as such:
 
 ```typescript
 // src/foo/FooComponent.ts
@@ -172,13 +174,15 @@ let name?: string = undefined;
 enum Color { RED = "Red", BLUE = "Blue" }
 ```
 
-   Standard union type, when you don't need to iterate over the values:
+**Good**
+
+   *Standard union type, when you don't need to iterate over the values:*
 
 ```typescript
 type Color = "Red" | "Blue"
 ```
 
-   Const `keyof` Alternative, when you need to be able to iterate over the values in the enum-like union:
+   *Const `keyof` Alternative, when you need to be able to iterate over the values in the enum-like union:*
 
 ```typescript
 const Color = {
