@@ -9,12 +9,12 @@
 
    Avoid `var` since `let` and `const` are block-scoped and more predictable.
 
-   ### Bad
+   **Bad**
 ```typescript
 var x = 10;
 ```
 
-   ### Good
+   **Good**
 ```typescript
 let x = 10;
 ```
@@ -23,12 +23,12 @@ let x = 10;
 
    Prefer to specify types except where the given type is obvious from assignment.
    
-   ### Bad
+   **Bad**
 ```typescript
 let x: string = "Hello"; let y = getConfiguration();
 ```
 
-   ### Good
+   **Good**
 ```typescript
 let x = "Hello"; let y: DatabaseConfig = getConfiguration();
 ```
@@ -37,12 +37,12 @@ let x = "Hello"; let y: DatabaseConfig = getConfiguration();
 
    Use interfaces to define shapes of objects for type annotations.
 
-   ### Bad
+   **Bad**
 ```typescript
 let x: { name: string; age: number; } = ...
 ```
 
-   ### Good
+   **Good**
 
 
 ```typescript
@@ -54,7 +54,7 @@ let x: Person = ...
  
    Defining functions with the `function` keyword alters the meaning of `this` in scope. Arrow functions maintain the parent's `this` binding.
 
-   ### Bad
+   **Bad**
 
 
 ```typescript
@@ -81,12 +81,12 @@ class Foo {
 
   Use specific types or generics. Define interfaces if necessary.
 
-  ### Bad
+  **Bad**
 ```typescript
 let data: any;
 ```
 
-  ### Good
+  **Good**
 ```typescript
 let data: string | number;
 ```
@@ -95,12 +95,12 @@ let data: string | number;
 
    Combine multiple types when variables can have more than one type and the type will be used in multiple locations.
 
-   ### Bad
+   **Bad**
 ```typescript
 function display(input: string) {}
 ```
 
-   ### Good
+   **Good**
 ```typescript
 type InputType = string | number; function display(input: InputType) {}
 ```
@@ -125,12 +125,12 @@ export class FooSound {}
 
    Always specify function argument types.
    
-   ### Bad
+   **Bad**
 ```typescript
 function greet(person) {}
 ```
 
-   ### Good
+   **Good**
 ```typescript
 function greet(person: string) {}
 ```
@@ -139,12 +139,12 @@ function greet(person: string) {}
 
    Prevent modification after object creation.
 
-   ### Bad
+   **Bad**
 ```typescript
 interface Config { option: string; }
 ```
 
-   ### Good
+   **Good**
 ```typescript
 interface Config { readonly option: string; }
 ```
@@ -153,12 +153,12 @@ interface Config { readonly option: string; }
 
    Makes your intent clearer and works better with optional chaining. Undefined has better defined behavior under most circumstances and will avoid [footguns related to type coercing and equivalencies.](https://hamednourhani.gitbooks.io/typescript-book/content/docs/tips/null.html)
 
-   ### Bad
+   **Bad**
 ```typescript
 let name: string | null = null;
 ```
 
-   ### Good
+   **Good**
 ```typescript
 let name?: string = undefined;
 ```
@@ -167,7 +167,7 @@ let name?: string = undefined;
 
    Provide a clear and defined set of related constants by using typed unions or const `keyof` values. [This avoids serious problems with the `enum` type.](https://stackoverflow.com/a/60041791) There are rare occasions where `enum` may be useful, but in most cases they can cause issues.
 
-   ### Bad
+   **Bad**
 ```typescript
 enum Color { RED = "Red", BLUE = "Blue" }
 ```
@@ -198,12 +198,12 @@ for (const color of Object.values(Color)) {
 
    This syntax is simply clearer.
    
-   ### Bad
+   **Bad**
 ```typescript
 <string>value;
 ```
 
-   ### Good
+   **Good**
 ```typescript
 value as string;
 ```
@@ -212,12 +212,12 @@ value as string;
 
    Always specify return types for clarity and type safety.
 
-   ### Bad
+   **Bad**
 ```typescript
 function greet() { return "Hello"; }
 ```
 
-   ### Good
+   **Good**
 ```typescript
 function greet(): string { return "Hello"; }
 ```
@@ -226,12 +226,12 @@ function greet(): string { return "Hello"; }
 
    Safely access properties without explicit undefined checks.
 
-   ### Bad
+   **Bad**
 ```typescript
 if (obj && obj.prop) { ... }
 ```
 
-   ### Good
+   **Good**
 ```typescript
 obj?.prop;
 ```
@@ -240,12 +240,12 @@ obj?.prop;
 
    Fall back to default values for `undefined` and `null` via nullish coalescing. `||` incorrectly treats falsey values like `0` as `null` and will erroneously assign the fallback.
 
-   ### Bad
+   **Bad**
 ```typescript
 const result = value || "default"; // if value = 0, result will be "default"
 ```
 
-   ### Good
+   **Good**
 ```typescript
 const result = value ?? "default"; // if value = 0, result will be 0
 ```
@@ -254,12 +254,12 @@ const result = value ?? "default"; // if value = 0, result will be 0
 
    Use named constants instead of repeated number literals.
 
-   ### Bad
+   **Bad**
 ```typescript
 if (status === 200) { ... }
 ```
 
-   ### Good
+   **Good**
 ```typescript
 const OK_STATUS = 200; if (status === OK_STATUS) { ... }
 ```
@@ -268,12 +268,12 @@ const OK_STATUS = 200; if (status === OK_STATUS) { ... }
 
    Meaningful names improve code readability.
 
-   ### Bad
+   **Bad**
 ```typescript
 function fn(n: number): number {}
 ```
 
-   ### Good
+   **Good**
 ```typescript
 function square(number: number): number {}
 ```
@@ -282,12 +282,12 @@ function square(number: number): number {}
 
    Prefix private class members with an underscore.
 
-   ### Bad
+   **Bad**
 ```typescript
 private name: string;
 ```
 
-   ### Good
+   **Good**
 ```typescript
 private _name: string;
 ```
@@ -296,7 +296,7 @@ private _name: string;
 
    Functions should not modify global variables or states.
 
-   ### Bad
+   **Bad**
 
 
 ```typescript
@@ -307,7 +307,7 @@ class Foo {
 }
 ```
 
-   ### Good
+   **Good**
 
 
 ```typescript
@@ -345,12 +345,12 @@ function process(input: Input): number {
 
    Clearly indicate public class members using the `public` keyword.
 
-   ### Bad
+   **Bad**
 ```typescript
 name: string;
 ```
 
-   ### Good
+   **Good**
 ```typescript
 public name: string;
 ```
@@ -359,12 +359,12 @@ public name: string;
 
    More readable when combining variables with strings.
 
-   ### Bad
+   **Bad**
 ```typescript
 'Hello, ' + name + '!';
 ```
 
-   ### Good
+   **Good**
 ``Hello, ${name}!``;
 ```
 
@@ -372,7 +372,7 @@ public name: string;
 
    Async/await is almost always more readable than using Promise chains like `.then()`.
 
-   ### Bad
+   **Bad**
 
 
 ```typescript
@@ -382,7 +382,7 @@ function fetchData(): Promise<Data> {
 }
 ```
 
-   ### Good
+   **Good**
 
 
 ```typescript
@@ -396,12 +396,12 @@ async function fetchData(): Promise<Data> {
 
    Avoid overloading unless necessary for public APIs. As a general rule, a function should do one thing only; if you need to accept multiple input types, use type unions.
 
-   ### Bad
+   **Bad**
 ```typescript
 function display(value: string); function display(value: number)
 ```
 
-   ### Good
+   **Good**
 ```typescript
 function display(value: string | number)
 ```
@@ -410,12 +410,12 @@ function display(value: string | number)
 
    Tuple types ensure that the semantic meaning carries along with the data being held.
 
-   ### Bad
+   **Bad**
 ```typescript
 let x: [string, number] = ["John", 500];
 ```
 
-   ### Good
+   **Good**
 ```typescript
 type PlayerScore = [string, number]; let x: PlayerScore = ["John", 500];
 ```
@@ -441,12 +441,12 @@ function callApi(message: string): ChatResponse {
 
    Provide parameter defaults directly in the function signature rather than assigned in the function body.
 
-   ### Bad
+   **Bad**
 ```typescript
 function greet(message) { message = message || "Hello"; }
 ```
 
-   ### Good
+   **Good**
 ```typescript
 function greet(message = "Hello") {}
 ```
@@ -455,12 +455,12 @@ function greet(message = "Hello") {}
 
    Much more readable way to create a copy of an object or array. (Beware that this is a shallow copy. Use a utility library for deep copying instead.)
 
-   ### Bad
+   **Bad**
 ```typescript
 let clone = Object.assign({}, obj);
 ```
 
-   ### Good
+   **Good**
 ```typescript
 let clone = { ...obj };
 ```
