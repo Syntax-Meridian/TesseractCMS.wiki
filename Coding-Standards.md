@@ -1,7 +1,10 @@
 # Overview
-The codebase must remain in `strict` mode for TypeScript (`tsconfig.json`) under all circumstances. Coding must comply with standard ESLint rules; any violations of ESLint must be addressed before PRs are merged. Additional rules are outlined below.
+- The codebase must remain in `strict` mode for TypeScript (`tsconfig.json`) under all circumstances. 
+- Prettier should be used to format the code prior to commit. 
+- Coding must comply with standard ESLint rules; any violations of ESLint must be addressed before PRs are merged. 
+- Additional guidelines are outlined below.
 
-# Additional Rules
+# Additional Guidelines
 1. **Always Use `let` and `const`**
    Avoid `var` since `let` and `const` are block-scoped and more predictable.
 
