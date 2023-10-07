@@ -7,3 +7,5 @@ Welcome to the TesseractCMS wiki!
 [[Git Standards]]
 
 [[CI Documentation (GitHub Actions)]]
+
+[[System Architecture]]
