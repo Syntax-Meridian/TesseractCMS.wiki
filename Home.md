@@ -6,6 +6,8 @@ Welcome to the TesseractCMS wiki!
 
 [[Git Standards]]
 
+[[Contributions]]
+
 [[CI Documentation (GitHub Actions)]]
 
 [[System Architecture]]
