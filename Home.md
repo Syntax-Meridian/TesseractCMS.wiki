@@ -6,7 +6,9 @@ Welcome to the TesseractCMS wiki!
 
 [[Git Standards]]
 
-[[Contributions]]
+[[Pull Requests & Deployment]]
+
+[[Contributions & Code of Conduct]]
 
 [[CI Documentation (GitHub Actions)]]
 
