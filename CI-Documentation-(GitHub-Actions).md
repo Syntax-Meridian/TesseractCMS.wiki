@@ -1,0 +1,55 @@
+## Steps to integrate
+- Create workflow from Github `Actions` tab.
+   - Choose the workflow from there to configure or Create your own by specifying the workflow name.
+   - <img width="623" alt="image" src="https://github.com/Syntax-Meridian/TesseractCMS/assets/6505932/9f861982-4776-4e64-8d38-498578e7da8c">
+   - If you would like to create from the code, please make sure to create yml file in the `.github/workflows/test.yml`. Please check you have the right permissions to push the workflow. If not, please create the PAT by choosing the below options mentioned in the screenshot.
+   - <img width="586" alt="image" src="https://github.com/Syntax-Meridian/TesseractCMS/assets/6505932/eaf47047-6c00-41e3-9fcc-c4284b358afd">
+
+
+- Below is the workflow yml file for reference.
+```
+name: Test and Build App
+on: 
+    pull_request: # By default, a workflow only runs when a pull_request event's activity type is opened, synchronize, or reopened.
+    workflow_dispatch:
+    push:
+        branches:
+            - main
+        paths-ignore:
+            - '.github/workflows/*'
+jobs:
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Get code
+              uses: actions/checkout@v3
+            - name: Install dependencies
+              run: npm ci
+            - name: Lint
+              run: npm run lint
+    test:
+        needs: lint
+        runs-on: ubuntu-latest
+        steps:
+            - name: Get code
+              uses: actions/checkout@v3
+            - name: Install dependencies
+              run: npm ci
+            - name: Test code
+              run: npm run test:unit
+    build:
+        needs: test
+        runs-on: ubuntu-latest
+        steps:
+            - name: Get code
+              uses: actions/checkout@v3
+            - name: Install dependencies
+              run: npm ci
+            - name: Build website
+              run: npm run build
+            - name: Upload artifacts
+              uses: actions/upload-artifact@v3
+              with:
+                name: my-artifact
+                path: dist
+```
