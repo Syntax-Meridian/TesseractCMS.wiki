@@ -1,11 +1,17 @@
-## Steps to integrate
+**Steps**
+## Basic workflow diagram
+
+<img width="1142" alt="image" src="https://github.com/Syntax-Meridian/TesseractCMS/assets/6505932/974f7401-1bce-450e-9e67-2fb153d6bfe7">
+
+
+## Create workflow
 - Create workflow from Github `Actions` tab.
    - Choose the workflow from there to configure or Create your own by specifying the workflow name.
    - <img width="623" alt="image" src="https://github.com/Syntax-Meridian/TesseractCMS/assets/6505932/9f861982-4776-4e64-8d38-498578e7da8c">
    - If you would like to create from the code, please make sure to create yml file in the `.github/workflows/test.yml`. Please check you have the right permissions to push the workflow. If not, please create the PAT by choosing the below options mentioned in the screenshot.
    - <img width="586" alt="image" src="https://github.com/Syntax-Meridian/TesseractCMS/assets/6505932/eaf47047-6c00-41e3-9fcc-c4284b358afd">
 
-
+## Example yaml
 - Below is the workflow yml file for reference.
 ```
 name: Test and Build App
@@ -53,3 +59,5 @@ jobs:
                 name: my-artifact
                 path: dist
 ```
+
+- 
