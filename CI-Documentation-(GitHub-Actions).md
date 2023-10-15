@@ -16,7 +16,7 @@
 name: Test and Build App
 on: 
     pull_request: # By default, a workflow only runs when a pull_request event's activity type is opened, synchronize, or reopened.
-    workflow_dispatch:
+    workflow_dispatch: # It allows to re-run jobs manually.
     push:
         branches:
             - main
@@ -24,7 +24,7 @@ on:
             - '.github/workflows/*'
 jobs:
     lint:
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-latest # Ubuntu runner
         steps:
             - name: Get code
               uses: actions/checkout@v3
@@ -34,7 +34,7 @@ jobs:
               run: npm run lint
     test:
         needs: lint # Depends on the `lint` job. So it runs only after the successful completion of `lint` job.
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-latest # Ubuntu runner
         steps:
             - name: Get code
               uses: actions/checkout@v3
