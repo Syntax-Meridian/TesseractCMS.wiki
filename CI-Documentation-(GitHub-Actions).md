@@ -81,5 +81,6 @@ jobs:
 
 <img width="1009" alt="image" src="https://github.com/Syntax-Meridian/TesseractCMS/assets/6505932/2934932c-238e-4cbc-ab5a-c990549a2d30">
 
-> Note: We are not using `Github workflow jobs` to achieve to auto deployment using `Deploy Hook` url.
+&nbsp;&nbsp;&nbsp;
+> Note: We are not using `Github workflow jobs` to achieve auto deployment using `Deploy Hook` url.
 <img width="1014" alt="image" src="https://github.com/Syntax-Meridian/TesseractCMS/assets/6505932/46ec579d-a6ae-42b4-9462-db6b82e90f8e">
