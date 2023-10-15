@@ -33,7 +33,7 @@ jobs:
             - name: Lint
               run: npm run lint
     test:
-        needs: lint
+        needs: lint # Depends on the `lint` job. So it runs only after the successful completion of `lint` job.
         runs-on: ubuntu-latest
         steps:
             - name: Get code
@@ -43,8 +43,8 @@ jobs:
             - name: Test code
               run: npm run test:unit
     build:
-        needs: test
-        runs-on: ubuntu-latest
+        needs: test # Depends on the `test` job. So it runs only after the successful completion of `test` job.
+        runs-on: ubuntu-latest # Ubuntu runner 
         steps:
             - name: Get code
               uses: actions/checkout@v3
@@ -55,7 +55,7 @@ jobs:
             - name: Upload artifacts
               uses: actions/upload-artifact@v3
               with:
-                name: my-artifact
+                name: my-artifact # The name that can be used to identify the actions in another job.
                 path: dist
 ```
 
