@@ -62,13 +62,13 @@ jobs:
 - ## References on each topic
   * [Events/Triggers](https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows)
   * [Workflow syntax](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#onpushpull_requestpull_request_targetpathspaths-ignore)
-  * [Github hosted runners](https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners/about-github-hosted-runners). 
+  * [Github hosted runners](https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners/about-github-hosted-runners)
   * [Contexts](https://docs.github.com/en/actions/learn-github-actions/contexts)
   * [Expressions](https://docs.github.com/en/actions/learn-github-actions/expressions). Example: `toJSON(value)`
-  * [Github actions](https://github.com/actions/checkout). This helps to pull the code inside container.
-  * [Actions marketplace](https://github.com/actions/checkout).
+  * [Github actions](https://github.com/actions/checkout). This helps to pull the code inside container
+  * [Actions marketplace](https://github.com/actions/checkout)
   * [List of all actions](https://github.com/marketplace?category=&query=&type=actions&verification=)
-  * [Node](https://github.com/actions/setup-node). Technically, we do not need to specify explicitly. 
-  * [Skip workflow](https://docs.github.com/en/actions/managing-workflow-runs/skipping-workflow-runs).
-  * [Upload artifact](https://github.com/actions/upload-artifact). We are able to download code zip file after workflow ran successfully.
-  * [Download artifact](https://github.com/actions/download-artifact). We can achieve uploading the zip file to the container.
+  * [Node](https://github.com/actions/setup-node). Technically, we do not need to specify explicitly
+  * [Skip workflow](https://docs.github.com/en/actions/managing-workflow-runs/skipping-workflow-runs)
+  * [Upload artifact](https://github.com/actions/upload-artifact). We are able to download code zip file after workflow ran successfully
+  * [Download artifact](https://github.com/actions/download-artifact). We can achieve uploading the zip file to the container
