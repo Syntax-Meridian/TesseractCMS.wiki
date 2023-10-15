@@ -72,3 +72,14 @@ jobs:
   * [Skip workflow](https://docs.github.com/en/actions/managing-workflow-runs/skipping-workflow-runs)
   * [Upload artifact](https://github.com/actions/upload-artifact). We are able to download code zip file after workflow ran successfully
   * [Download artifact](https://github.com/actions/download-artifact). We can achieve uploading the zip file to the container
+
+## CD - Code Deployment
+- We are using `Render.com` to do auto-deployment whenever the code is pushed to `main` branch. **_Note:_** _By default, we restricted pushing the changes to `main` directly._ 
+- When the PR gets approved and merged the code changes to `main` branch, automatically `render.com` triggers the `Auto-Deploy`.
+
+<img width="1005" alt="image" src="https://github.com/Syntax-Meridian/TesseractCMS/assets/6505932/ab78f35c-90d1-4f7a-8271-9f70d0dbf15f">
+
+<img width="1009" alt="image" src="https://github.com/Syntax-Meridian/TesseractCMS/assets/6505932/2934932c-238e-4cbc-ab5a-c990549a2d30">
+
+> Note: We are not using `Github workflow jobs` to achieve to auto deployment using `Deploy Hook` url.
+<img width="1014" alt="image" src="https://github.com/Syntax-Meridian/TesseractCMS/assets/6505932/46ec579d-a6ae-42b4-9462-db6b82e90f8e">
