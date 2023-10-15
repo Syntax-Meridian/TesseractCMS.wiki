@@ -1,8 +1,7 @@
 **Steps**
 ## Basic workflow diagram
 
-<img width="1142" alt="image" src="https://github.com/Syntax-Meridian/TesseractCMS/assets/6505932/974f7401-1bce-450e-9e67-2fb153d6bfe7">
-
+<img width="1083" alt="image" src="https://github.com/Syntax-Meridian/TesseractCMS/assets/6505932/87ac75dd-26bf-4a05-b03a-cd93f94ffcaf">
 
 ## Create workflow
 - Create workflow from Github `Actions` tab.
