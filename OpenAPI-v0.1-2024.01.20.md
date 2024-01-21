@@ -112,7 +112,6 @@ components:
       type: object
       additionalProperties: false
       required:
-        - slug
         - layoutType
         - contentType
         - lastModifiedAt
