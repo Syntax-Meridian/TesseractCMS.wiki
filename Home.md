@@ -12,4 +12,4 @@ Welcome to the TesseractCMS wiki!
 
 [[CI Documentation (GitHub Actions)]]
 
-[[System Architecture]]
+[[System & API Architecture]]
