@@ -1,3 +1,4 @@
+```openapi
 openapi: 3.0.0
 info:
   title: TesseractCMS APIs
@@ -229,3 +230,4 @@ components:
         mediaId:
           type: string
           description: The unique identifier of the uploaded media.
+```
