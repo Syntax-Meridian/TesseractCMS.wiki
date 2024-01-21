@@ -1,4 +1,4 @@
-```openapi
+```yaml
 openapi: 3.0.0
 info:
   title: TesseractCMS APIs
