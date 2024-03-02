@@ -1,6 +1,6 @@
-*Version notes:* 
-*0.2*: Changed POST /api/pages to use a trimmed down request object schema.
-*0.1*: Initial draft.
+**Version notes:**
+- **0.2**: Changed POST /api/pages to use a trimmed down request object schema.
+- **0.1**: Initial draft.
 
 ```yaml
 openapi: 3.0.0
