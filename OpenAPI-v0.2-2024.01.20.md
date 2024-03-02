@@ -1,8 +1,10 @@
+*Version notes:* Changed POST /api/pages to use a trimmed down request object schema.
+
 ```yaml
 openapi: 3.0.0
 info:
   title: TesseractCMS APIs
-  version: 0.1.0
+  version: 0.2.0
   description: The list of TeseractCMS APIs. **NOTE** - These are unsecured! Not ready for production use.
 servers:
   - url: https://localhost:8080
