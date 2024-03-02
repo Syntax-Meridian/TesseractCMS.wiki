@@ -15,7 +15,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/Page'
+              $ref: '#/components/schemas/CreatePageRequest'
       responses:
         '201':
           description: Page created
@@ -70,7 +70,7 @@ paths:
         '204':
           description: Page deleted
     patch:
-      summary: Update a page by ID
+      summary: Update a page by ID.
       parameters:
         - name: id
           in: path
@@ -113,7 +113,7 @@ components:
       additionalProperties: false
       required:
         - layoutType
-        - contentType
+        - contentData
         - lastModifiedAt
         - createdAt
         - published
@@ -156,6 +156,39 @@ components:
           type: boolean
           description: Indicates whether the page is published and visible to viewers.
           example: true
+
+    CreatePageRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - layoutType
+        - contentData
+        - published
+      properties:
+        slug:
+          type: string
+          description: A human-readable string that describes the page's purpose, used for URL paths.
+          example: "about-us"
+        layoutType:
+          type: string
+          description: The layout template type of the page. Determines the arrangement of content sections.
+          enum:
+            - single_column
+            - dual_column
+            - triple_column
+          example: "dual_column"
+        contentData:
+          type: object
+          description: Object bodies containing content for different sections based on the layoutType.
+          oneOf:
+            - $ref: '#/components/schemas/SingleColumnContent'
+            - $ref: '#/components/schemas/DualColumnContent'
+            - $ref: '#/components/schemas/TripleColumnContent'
+        published:
+          type: boolean
+          description: Indicates whether the page is published and visible to viewers.
+          example: true
+
 
     SingleColumnContent:
       type: object
